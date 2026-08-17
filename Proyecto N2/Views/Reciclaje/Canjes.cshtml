@@ -1,0 +1,4 @@
+@model IEnumerable<Proyecto_N2.Models.Canje>
+@{ ViewBag.Title = "Historial de canjes"; }
+<div class="recycle-page-heading"><span class="eyebrow">HISTORIAL</span><h1>Canjes realizados</h1><p>Consulta el uso de puntos y las recompensas entregadas.</p></div>
+<section class="recycle-panel"><div class="table-responsive"><table class="table recycle-table"><thead><tr><th>Fecha</th><th>Usuario</th><th>Recompensa</th><th>Puntos usados</th><th>Estado</th></tr></thead><tbody>@foreach(var item in Model){<tr><td>@item.FechaCanje.ToString("dd/MM/yyyy")</td><td>@item.NombreUsuario</td><td>@item.NombreRecompensa</td><td>@item.PuntosUsados</td><td><span class="status-pill">@item.Estado</span></td></tr>}</tbody></table></div></section>

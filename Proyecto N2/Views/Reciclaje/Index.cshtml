@@ -1,0 +1,25 @@
+@using Proyecto_N2.Models
+@{
+    ViewBag.Title = "Panel de reciclaje";
+    var resumen = (EstadisticasReciclaje)ViewBag.Resumen;
+    var registros = ViewBag.Registros as System.Collections.Generic.List<RegistroReciclaje>;
+}
+<div class="recycle-hero">
+    <div><span class="eyebrow">CUIDADO DEL PLANETA</span><h1>Panel de reciclaje</h1><p>Convierte tus hábitos responsables en resultados medibles para tu comunidad.</p></div>
+    <a class="recycle-button" href="@Url.Action("Registrar", "Reciclaje")">Registrar material</a>
+</div>
+@if (TempData["Mensaje"] != null) { <div class="alert alert-success">@TempData["Mensaje"]</div> }
+<div class="recycle-stats">
+    <article><span class="stat-label">Material registrado</span><strong>@resumen.TotalKg.ToString("0.00") kg</strong><small>En todas las entregas</small></article>
+    <article><span class="stat-label">Puntos generados</span><strong>@resumen.TotalPuntos</strong><small>Para canjes sostenibles</small></article>
+    <article><span class="stat-label">Entregas</span><strong>@resumen.TotalRegistros</strong><small>Registros realizados</small></article>
+</div>
+<section class="recycle-grid">
+    <a class="recycle-card" href="@Url.Action("Registrar", "Reciclaje")"><span class="card-icon">+</span><h2>Registrar reciclaje</h2><p>Agrega kilos de material y calcula automáticamente los puntos.</p></a>
+    <a class="recycle-card" href="@Url.Action("Recompensas", "Reciclaje")"><span class="card-icon">★</span><h2>Canjear recompensas</h2><p>Consulta beneficios disponibles y utiliza tus puntos.</p></a>
+    <a class="recycle-card" href="@Url.Action("Canjes", "Reciclaje")"><span class="card-icon">✓</span><h2>Historial de canjes</h2><p>Revisa las recompensas que ya fueron canjeadas.</p></a>
+</section>
+<section class="recycle-panel"><div class="panel-heading"><h2>Últimos registros</h2><a href="@Url.Action("Registrar", "Reciclaje")">Nuevo registro</a></div><div class="table-responsive"><table class="table recycle-table"><thead><tr><th>Fecha</th><th>Usuario</th><th>Material</th><th>Kilogramos</th><th>Puntos</th></tr></thead><tbody>@foreach(var item in registros ?? new System.Collections.Generic.List<RegistroReciclaje>()){<tr><td>@item.FechaRegistro.ToString("dd/MM/yyyy")</td><td>@item.NombreUsuario</td><td>@item.NombreMaterial</td><td>@item.CantidadKg.ToString("0.00") kg</td><td><strong>+@item.PuntosObtenidos</strong></td></tr>}</tbody></table></div></section>
+
+@{ var estadisticas = ViewBag.EstadisticasMaterial as System.Collections.Generic.List<Proyecto_N2.Models.EstadisticaMaterial>; }
+<section class="recycle-panel"><div class="panel-heading"><h2>Impacto por material</h2><span class="eyebrow">DATOS AMBIENTALES</span></div><div class="table-responsive"><table class="table recycle-table"><thead><tr><th>Material</th><th>Total reciclado</th><th>Puntos generados</th></tr></thead><tbody>@foreach(var item in estadisticas ?? new System.Collections.Generic.List<Proyecto_N2.Models.EstadisticaMaterial>()){<tr><td>@item.Material</td><td>@item.TotalKg.ToString("0.00") kg</td><td>@item.TotalPuntos</td></tr>}</tbody></table></div></section>

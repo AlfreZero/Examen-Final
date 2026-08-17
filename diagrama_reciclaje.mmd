@@ -1,0 +1,47 @@
+erDiagram
+    USUARIO ||--o{ REGISTRO_RECICLAJE : realiza
+    MATERIAL ||--o{ REGISTRO_RECICLAJE : corresponde
+    USUARIO ||--o{ CANJE : solicita
+    RECOMPENSA ||--o{ CANJE : entrega
+
+    USUARIO {
+        int UsuarioID PK
+        string Nombre
+        string Correo UK
+        string Telefono
+        string Clave
+        int PuntosDisponibles
+        bool Activo
+    }
+    MATERIAL {
+        int MaterialID PK
+        string Nombre
+        string Categoria
+        int PuntosPorKg
+        bool Activo
+    }
+    REGISTRO_RECICLAJE {
+        int RegistroID PK
+        int UsuarioID FK
+        int MaterialID FK
+        decimal CantidadKg
+        date FechaRegistro
+        int PuntosObtenidos
+        string Observaciones
+    }
+    RECOMPENSA {
+        int RecompensaID PK
+        string Nombre
+        string Descripcion
+        int PuntosNecesarios
+        int Stock
+        bool Activa
+    }
+    CANJE {
+        int CanjeID PK
+        int UsuarioID FK
+        int RecompensaID FK
+        date FechaCanje
+        int PuntosUsados
+        string Estado
+    }

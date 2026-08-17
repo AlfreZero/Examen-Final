@@ -1,0 +1,66 @@
+@using System.Linq
+@using System.Web.Mvc
+@model IEnumerable<Proyecto_N2.Models.Recompensa>
+
+@{
+    ViewBag.Title = "Recompensas";
+}
+
+<div class="recycle-page-heading">
+    <span class="eyebrow">PREMIOS SOSTENIBLES</span>
+    <h1>Catálogo de recompensas</h1>
+    <p>Canjea tus puntos por beneficios que promueven hábitos responsables.</p>
+</div>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="rewards-grid">
+    @foreach (var item in Model.Where(x => x.Activa))
+    {
+        <article class="reward-card">
+            <div class="reward-badge">RECICLA</div>
+            <h2>@item.Nombre</h2>
+            <p>@item.Descripcion</p>
+
+            <div class="reward-meta">
+                <strong>@item.PuntosNecesarios pts</strong>
+                <span>@item.Stock disponibles</span>
+            </div>
+
+            @using (Html.BeginForm("Canjear", "Reciclaje", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-group">
+                    <label for="usuario_@item.RecompensaID">Usuario que realizará el canje</label>
+                    @Html.DropDownList(
+                        "usuarioId",
+                        (SelectList)ViewBag.Usuarios,
+                        "Selecciona un usuario",
+                        new
+                        {
+                            @class = "form-control",
+                            id = "usuario_" + item.RecompensaID,
+                            required = "required"
+                        })
+                </div>
+
+                <input type="hidden" name="recompensaId" value="@item.RecompensaID" />
+
+                <button type="submit"
+                        class="recycle-button reward-button"
+                        @(item.Stock == 0 ? "disabled" : "")>
+                    Canjear recompensa
+                </button>
+            }
+        </article>
+    }
+</div>
